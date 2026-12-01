@@ -357,6 +357,45 @@ Default to indent folding
 set foldmethod=syntax
 #+end_src
 
+** Auto-reload unmodified files changed on disk
+
+#+begin_src vimrc
+# Automatically reload files that changed on disk if they are unmodified in vim
+set autoread
+#+end_src
+
+** More tabs
+
+#+begin_src vimrc
+# Allow more than the default 10 tabs
+set tabpagemax=40
+#+end_src
+
+** Start form start of file when highlighting
+
+Vim tries to be optimal for highlighting so if we are towards the end of the
+file, there is no reason to compute highlighting for all the file.  This
+sometimes leads to badly highlighted text that rights itself when we scroll up a
+bit.
+
+This makes it always parse the whole file making it a bit slower for large files
+
+See =:help syn-sync= and =:help syn-sync-first=.
+
+#+begin_src vimrc
+# Always parse whole file when computing syntax highlighting for visible portion
+autocmd FileType * syntax sync fromstart
+#+end_src
+
+
+** Format options
+
+#+begin_src vimrc
+set formatoptions+=l  # Don't break lines longer than textwith if it was already longer
+set formatoptions+=j  # Remove comment leader when joining lines
+set formatoptions-=o  # Never add comment character when using 'o/O' to create new lines
+#+end_src
+
 * Additional
 ** Color
 
@@ -1765,21 +1804,3 @@ autocmd BufReadPost */maestro_tid* call MaestroListing()
 #+end_src
 
 ** Extra
-#+begin_src vimrc
-set formatoptions+=l  # Don't break lines longer than textwith if it was already longer
-set formatoptions+=j  # Remove comment leader when joining lines
-set formatoptions-=o  # Never add comment character when using 'o/O' to create new lines
-#+end_src
-
-#+begin_src vimrc
-autocmd FileType * syntax sync fromstart
-#+end_src
-- -c: Don't autoinsert the comment leader when auto wrapping comments
-- -r: Don't autoinsert the comment leader when ressing enter
-+autocmd FileType * setlocal formatoptions-=c formatoptions-=r formatoptions-=o
-+autocmd FileType * syntax sync fromstart
-
-#+begin_src vimrc
-set tabpagemax=40
-set autoread
-#+end_src

@@ -207,19 +207,6 @@ set list
 autocmd FileType yaml setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
 #+end_src
 
-*** Use AnsiEsc for =*.out= files
-
-The plugin
-[[https://github.com/powerman/vim-plugin-AnsiEsc][Ansi-Esc]]
-provides the command =AnsiEsc= that hides ANSI escape codes and colors the file
-according to these codes.  For file extensions that are likely to contain such
-codes such log files, we call this function on opening the file.
-
-#+begin_src vimrc
-autocmd BufRead *.o,*.out,*.log :AnsiEsc
-autocmd BufRead *.o,*.out,*.log setlocal nowrap
-#+end_src
-
 ** Wrapping
 
 *** Hard Wrapping
@@ -1430,12 +1417,28 @@ nnoremap <buffer> <Leader>f o<ESC>iint TODO(){<CR>fprintf(stderr, "%s(): begin\n
 nnoremap <buffer> <Leader>sb ggi<!doctype html><CR><html><CR><head><CR><title>Title</title><CR><link rel="stylesheet" href="..."><CR><script src="..."></script><CR></head><CR><body><CR><H1>Hello</H1><CR><p>Hello World!</p><CR></body><CR></html><ESC>
 #+end_src
 
+<TODO: Replaced by template>
 
 ** Fortran
 
+TODO: Make template and get rid of this
 #+begin_src vimrc :tangle ftplugin/fortran.vim
 nnoremap <buffer> <Leader>ssb ggiprogram main<CR><CR>implicit none<CR><CR>call greet("World")<CR><CR>contains<CR>subroutine greet(name)<CR>character(len=*), intent(in) :: name<CR><CR>write(*,'("Hello ", a)') name<CR><CR><BS>end subroutine<CR><ESC>iend program<ESC>^i<BS><BS><ESC>
 nnoremap <buffer> <Leader>ssm ggimodule my_mod<CR>implicit none<CR><CR>integer :: mod_var = 0<CR><CR>contains<CR><CR>subroutine greet(name) bind(C, name="greet")<CR>character(len=*), intent(in) :: name<CR>write(*,'("Hello ", a)') name<CR><BS>end subroutine<CR><CR><BS><BS>end module<ESC>
+#+end_src
+
+** Use AnsiEsc for =*.out= files
+
+The plugin
+[[https://github.com/powerman/vim-plugin-AnsiEsc][Ansi-Esc]]
+provides the command =AnsiEsc= that hides ANSI escape codes and colors the file
+according to these codes.  For file extensions that are likely to contain such
+codes such log files, we call this function on opening the file.
+
+#+begin_src vimrc
+# Activate AnsiEsc for certain files
+autocmd BufRead *.o,*.out,*.log :AnsiEsc
+autocmd BufRead *.o,*.out,*.log setlocal nowrap
 #+end_src
 
 * Filetype associations

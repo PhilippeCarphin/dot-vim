@@ -45,9 +45,6 @@ set list
 
 autocmd FileType yaml setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
 
-autocmd BufRead *.o,*.out,*.log :AnsiEsc
-autocmd BufRead *.o,*.out,*.log setlocal nowrap
-
 set textwidth=0
 
 set wrap

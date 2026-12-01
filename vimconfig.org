@@ -459,20 +459,6 @@ finding.
 g:ctrlp_map = '<C-f>'
 #+end_src
 
-
-*** Blamer
-
-Plugin: https://github.com/APZelos/blamer.nvim
-
-#+begin_src vimrc
-g:blamer_enabled = 0
-g:blamer_show_in_insert_modes = 0
-#+end_src
-
-Can be toggled on and off with =:BlamerToggle=.
-
-It kind of causes weird things in the terminal vim so I'm going to leave it
-off for now.
 *** Whitespace
 
 #+begin_src vimrc

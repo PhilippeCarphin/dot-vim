@@ -103,9 +103,6 @@ g:ctrlp_prompt_mappings = {
 
 g:ctrlp_map = '<C-f>'
 
-g:blamer_enabled = 0
-g:blamer_show_in_insert_modes = 0
-
 # For vim-better-whitespace plugin
 g:show_spaces_that_precede_tabs = 1
 

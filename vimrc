@@ -7,6 +7,10 @@ vim9script
 
 # This file was generated from vimconfig.org by using org-babel-tangle.
 #
+# If you see something you like there might be in-depth explanations to go
+# with in vimconfig.org (best viewed with Emacs or vim with the vim-orgmode
+# plugin).
+#
 #     emacs --batch \
 #           --eval "(setq org-src-preserve-indentation t)" \
 #           vimconfig.org \
@@ -15,15 +19,16 @@ vim9script
 # That file is 'tangled' to make this vimrc file which should be pointed to
 # by a link '~/.vimrc -> $this_file'
 
+# Re-source on save
 augroup AutoReload
   autocmd!
   autocmd BufWritePost $MYVIMRC source $MYVIMRC | popup_notification("Sourced $MYVIMRC", {time: 500, line: 10, col: 20})
 augroup END
 
-set nocompatible              # be iMproved, required
-
+# Remember position in file (sometimes set in /etc/vim/vimrc)
 autocmd BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal!  g'\"" | endif
 
+# Always go to line 0 when opening git tmpfiles
 autocmd BufReadPost COMMIT_EDITMSG,git-rebase-todo :0
 
 set autoindent
@@ -54,21 +59,23 @@ nnoremap k gk
 vnoremap j gj
 vnoremap k gk
 
+# Keep cursor away from top and bottom of screen
 set scrolloff=5
 
 syntax on
-set hlsearch
-set number
-set showcmd # Display incomplete commands at the right
+set hlsearch       # Highlight search matches
+set number         # Show line numbers
+set showcmd        # Display incomplete commands at the bottom right
+set encoding=utf-8 # Set the default encoding
+# Unnecessary: vim default is indent,eol,backspace (in vim9 at least)
 set backspace=indent,eol,start # Usual backspace behavior
-set encoding=utf-8
 
 set shortmess-=S
 
+# Set leader key <Leader>
 g:mapleader = ' '
 
-set hidden
-
+# Complete only common prefix
 set wildmode=longest:full
 
 set foldmethod=syntax
@@ -102,12 +109,16 @@ g:ctrlp_map = '<C-f>'
 g:blamer_enabled = 0
 g:blamer_show_in_insert_modes = 0
 
+# For vim-better-whitespace plugin
 g:show_spaces_that_precede_tabs = 1
 
+# Always show statusline
 set laststatus=2
 
 inoremap jk <ESC>
 
+# Move back one space after leaving insert mode (repeatedly entering
+# and leaving insert mode doesn't go backwards).
 var CursorColumnI = 0 # the cursor column position in INSERT
 autocmd InsertEnter * CursorColumnI = col('.')
 autocmd CursorMovedI * CursorColumnI = col('.')
@@ -115,41 +126,57 @@ autocmd InsertLeave * if col('.') != CursorColumnI | cursor(0, col('.') + 1) | e
 
 set timeoutlen=500 ttimeoutlen=50
 
+# Always move forward one char after pasting
 nnoremap p pl
 nnoremap P Pl
 
+# Cursor stays in the same position in the screen when we scroll mouse wheel
 nnoremap <Up> <C-y>k
 nnoremap <Down> <C-e>j
 
+# Print quotes from The Shadow (1994) starring Alec Baldwin
 nnoremap <Left> <ESC>:echoerr "Your mind is weak."<CR>
 nnoremap <Right> <ESC>:echoerr "Your mind is weak."<CR>
-
 inoremap <Up> <C-O>:echoerr "Join me or die"<CR>
 inoremap <Down> <C-O>:echoerr "The clouded mind sees nothing"<CR>
 inoremap <Left> <C-O>:echoerr "Your mind is weak."<CR>
 inoremap <Right> <C-O>:echoerr "The clouded mind sees nothing"<CR>
 
+# Navigate quickfix
 nnoremap <leader>cn :cnext<CR>
 nnoremap <leader>cp :cprev<CR>
 
+# Emacs bindings to move to start/end of line
 inoremap <C-a> <C-o>^
 inoremap <C-e> <C-o>$
 
+# Cancel everything with C-g like in Emacs
 cnoremap <C-g> <C-c>
 
+# Prevent accidental number increases/decreases
 nnoremap <C-a> ^
 nnoremap <C-x> <Nop>
 
+# TMUX style split handling
+# Create with /,-
 nnoremap <C-w>/ :vsplit<CR><C-w>l
 nnoremap <C-w>- :split<CR><C-w>j
 inoremap <C-w>/ <C-o>:vsplit<CR><C-o><C-w>l
 inoremap <C-w>- <C-o>:split<CR><C-o><C-w>j
-
+# Mirror the default keys from normal mode to insert mode
 inoremap <C-w>h <C-o><C-w>h
 inoremap <C-w>j <C-o><C-w>j
 inoremap <C-w>k <C-o><C-w>k
 inoremap <C-w>l <C-o><C-w>l
+# Resize.  The directions work when in the top-left and may be reversed in other
+# situations since they increase/decrease the size of the current pane instead
+# of actually moving the divider.
+nnoremap <C-w><C-j> 4<C-w>+
+nnoremap <C-w><C-k> 4<C-w>-
+nnoremap <C-w><C-l> 4<C-w><
+nnoremap <C-w><C-h> 4<C-w>>
 
+# Activate search with the same physical key as the English keyboard
 nnoremap é /
 nnoremap É ?
 
@@ -161,9 +188,11 @@ nnoremap <Leader>v :tabe ~/.vim/vimrc<CR>
 
 inoremap C-r C-o:r!
 
+# Open and close folds with tab
 nnoremap <S-Tab> zA
 nnoremap <Tab> za
 
+# Habit breaking
 nnoremap <silent> xx :echoerr 'Pressing "x" more than once consecutively is a sign of weakness'<CR>
 
 # Funny thing to show '%' as '.' in Fortran files
@@ -188,10 +217,12 @@ g:ycm_confirm_extra_conf = 0
 runtime macros/justify.vim
 # set formatoptions+=t
 
+# Unhighlight search results
 nnoremap <leader>c :noh<CR>
 nnoremap <ESC><ESC> :noh<CR>
 nnoremap <C-l> :noh<CR><C-l>
 
+# Indent with real tabs
 def TabMode(nb: number): void
     setlocal listchars=tab:\ \ ,lead:·,trail:·,precedes:←,extends:→
     &tabstop = nb         # Display width of \t character
@@ -200,6 +231,7 @@ def TabMode(nb: number): void
     set noexpandtab       # Don't expand tabs to spaces
 enddef
 
+# indent with spaces
 def SpaceMode(nb: number): void
     setlocal listchars=tab:»~,extends:›,precedes:‹,nbsp:·,trail:·
     &tabstop = nb           # Display width of \t character
@@ -208,20 +240,22 @@ def SpaceMode(nb: number): void
     set expandtab           # Expand TABs to spaces.
 enddef
 
+# Command shortcuts
 command Tabs :call TabMode(8)
 command Spaces :call SpaceMode(4)
 
+# Typing :w[qa]<CR> in insert mode does the command instead
 inoremap :w<CR> <ESC>:w<CR>
 inoremap :wq<CR> <ESC>:wq<CR>
 inoremap :wqa<CR> <ESC>:wqa<CR>
 
 nnoremap <Leader>gf :tabe <cfile><CR>
 
+# Do cursor color stuff (You need let for legacy vimscript: `let &t_SI = ...`)
 &t_SI = "\<Esc>]12;green\x7\<Esc>[6 q"
 &t_SR = "\<ESC>]12;red\x7"
 &t_EI = "\<Esc>]12;yellow\x7\<Esc>[2 q"
 autocmd VimLeave * silent !echo -ne "\033]112\007"
-
 if v:version >= 900
     autocmd VimSuspend * silent !echo -ne "\033]112\007"
     autocmd VimResume * silent !echo -ne "\033]12;blue\007"
@@ -229,6 +263,8 @@ endif
 
 autocmd VimEnter * silent !echo -e "\033[2 q\033]12;blue\007"
 
+# Function to send yanked text to system clipboard via `printf "\033]52;c;%s\007" "$(echo $text | base64)"`
+# Ask me or checkout c56f3fb for a legacy vimscript version
 def g:MyOSCYankAndNormalYank(type: string, ...rest: list<number>): void
     if len(rest) > 0  # Invoked from Visual mode, use '< and '> marks.
         silent exe "normal! `<" .. type .. "`>y"
@@ -242,6 +278,7 @@ def g:MyOSCYankAndNormalYank(type: string, ...rest: list<number>): void
     legacy call OSCYank(getreg("0"))
 enddef
 
+# Map Y key to above function
 if has('gui_running')
     set clipboard=unnamedplus
 else
@@ -250,6 +287,7 @@ else
     vmap <silent> y :<C-U>call g:MyOSCYankAndNormalYank(visualmode(), 1)<CR>
 endif
 
+# Highlight set listchars to almost everything and highlight them bright blue
 def g:SuperList(): void
     if !exists("g:super_list_enabled")
         g:super_list_enabled = 0
@@ -270,6 +308,7 @@ def g:SuperList(): void
 enddef
 command SuperList call g:SuperList()
 
+# Mouse can do everything (a means "all")
 set mouse=a
 
 g:filetype_to_extension = {
@@ -293,8 +332,17 @@ enddef
 
 nnoremap <Leader>t :call g:InsertTemplate()<CR>
 
+# Insert shebang or super shebang in any file type except those that
+# remap this to something else
 nnoremap <buffer> <Leader>ssb ggi#!/usr/bin/env -S bash -o errexit -o nounset -o errtrace -o pipefail -O inherit_errexit -O nullglob -O extglob<CR><BS><CR><ESC>
 nnoremap <buffer> <Leader>sb ggi#!/usr/bin/env bash<CR><BS><CR><ESC>
+
+# Highlight markdown code ```<lang> code blocks in that language (needs let in legacy)
+g:markdown_fenced_languages = ['python', 'bash=sh', 'fortran', 'c', 'lisp', 'go', 'rust']
+
+# Activate AnsiEsc for certain files
+autocmd BufRead *.o,*.out,*.log :AnsiEsc
+autocmd BufRead *.o,*.out,*.log setlocal nowrap
 
 def MaestroListing(): void
     if has('gui_running')
@@ -316,3 +364,7 @@ def MaestroListing(): void
     )
 enddef
 autocmd BufReadPost */maestro_tid* call MaestroListing()
+
+set formatoptions+=l  # Don't break lines longer than textwith if it was already longer
+set formatoptions+=j  # Remove comment leader when joining lines
+set formatoptions-=o  # Never add comment character when using 'o/O' to create new lines

@@ -2,6 +2,7 @@
 #+TITLE: Vimrc file
 #+PROPERTY: header-args:vimrc :tangle vimrc :results none
 #+OPTIONS: toc:2
+#+STARTUP: show2levels
 
 * Header
 
@@ -37,12 +38,17 @@ So I did the work to convert to vim9script for the sole reason that I wanted
 to be able to comment lines with '#' and never again in my life have to use
 that stupid '"' to comment out lines.
 
-*** This file is generated comment
+
+** This file is generated comment
 
 This just puts a comment header in the generated vimrc file.
 
 #+begin_src vimrc
 # This file was generated from vimconfig.org by using org-babel-tangle.
+#
+# If you see something you like there might be in-depth explanations to go
+# with in vimconfig.org (best viewed with Emacs or vim with the vim-orgmode
+# plugin).
 #
 #     emacs --batch \
 #           --eval "(setq org-src-preserve-indentation t)" \
@@ -82,7 +88,6 @@ set it to something else after loading such a color scheme, use
 hi ColorColumn ctermbg=245
 #+end_src
 
-
 ** Builtin bindings that I want to remember
 
 | Key    | Mode   | Action           | Instead of                 |
@@ -101,6 +106,7 @@ Because =~/.vim= is a link the path of the file I have open may not match
 =$MYVIMRC= even though it is that file.
 
 #+begin_src vimrc
+# Re-source on save
 augroup AutoReload
   autocmd!
   autocmd BufWritePost $MYVIMRC source $MYVIMRC | popup_notification("Sourced $MYVIMRC", {time: 500, line: 10, col: 20})
@@ -109,7 +115,10 @@ augroup END
 
 ** Be iMproved
 
-#+begin_src vimrc
+Not necessary: see =:help compatible=.  It says this option is turned off when a
+vimrc is found.
+
+#+begin_src vimrc :tangle no
 set nocompatible              # be iMproved, required
 #+end_src
 
@@ -117,12 +126,13 @@ set nocompatible              # be iMproved, required
 
 This line can be found commented in the system vimrc file : =/etc/vim/vimrc=.
 #+begin_src vimrc
+# Remember position in file (sometimes set in /etc/vim/vimrc)
 autocmd BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal!  g'\"" | endif
 #+end_src
 I left out the =if has("autocmd")= because I have yet to encounter a version of
 vim that does not have it.
 
-*** Exception for commit messages
+*** Exception for commit messages and rebase todos
 
 Git reuses =.git/COMMIT_EDITMSG= when editing commit messages with the
 editor.  In that context we always want the cursor to start on the first
@@ -130,6 +140,7 @@ line.  We do the same thing for the =git-rebase-todo= file that is used for
 interactive rebases.
 
 #+begin_src vimrc
+# Always go to line 0 when opening git tmpfiles
 autocmd BufReadPost COMMIT_EDITMSG,git-rebase-todo :0
 #+end_src
 
@@ -258,7 +269,7 @@ vnoremap j gj
 vnoremap k gk
 #+end_src
 
-** MISC
+** Keep cursor away from top and bottom
 
 Keep the cursor 5 lines away from the top of the window.  Normally the window
 doesn't start scrolling until the cursor reaches the very top or the very bottom
@@ -266,24 +277,26 @@ but with this, the text will start scrolling when the cursor gets within 5
 lines of the top of the window.  Once you have it, you can't live with out it!
 
 #+begin_src vimrc
+# Keep cursor away from top and bottom of screen
 set scrolloff=5
 #+end_src
 
+** MISC
+
 #+begin_src vimrc
 syntax on
-set hlsearch
-set number
-set showcmd # Display incomplete commands at the right
+set hlsearch       # Highlight search matches
+set number         # Show line numbers
+set showcmd        # Display incomplete commands at the bottom right
+set encoding=utf-8 # Set the default encoding
+# Unnecessary: vim default is indent,eol,backspace (in vim9 at least)
 set backspace=indent,eol,start # Usual backspace behavior
-set encoding=utf-8
 #+end_src
 
 ** Show search hit count and index
 
-I used to use the plugin
-[[https://github.com/google/vim-searchindex][vim-searchindex]] for this but
-this does what I want which is to show the =[i/N]= where =i= is the index of
-the match that I'm on and =N= is the total number of matches.
+Show the =[i/N]= where =i= is the index of the match that I'm on and =N= is the
+total number of matches.
 
 #+begin_src vimrc
 set shortmess-=S
@@ -292,14 +305,36 @@ set shortmess-=S
 ** Leader key
 
 #+begin_src vimrc
+# Set leader key <Leader>
 g:mapleader = ' '
 #+end_src
 
 ** Allow hidden buffers
 
-Suggested by [[https://vi.stackexchange.com/questions/3364/open-filename-under-cursor-like-gf-but-in-a-new-tab-or-split][this vi.stackexchange post]] when looking for how to make =gf= open files in a new tab.
+Suggested by [[https://vi.stackexchange.com/questions/3364/open-filename-under-cursor-like-gf-but-in-a-new-tab-or-split][this vi.stackexchange post]].  The problem is when using =gf= to view
+a file, if the file we are currently in has unsaved changes vim won't open the
+other file because that would "abandon" the current buffer.
 
-#+begin_src vimrc
+Setting =hidden= allows hidden buffers and allows =gf= while in a file with
+unsaved changes.  The file stays open in a hidden buffer.
+
+The thing is I remapped =gf= to open the file in a new tab so this is not
+necessary.
+
+Furthermore, this setting has a cost.  If I have a file opened in an instance of
+vim and I quit the tab that has this file open, the file will still be opened in
+that instance leading to this scenario:
+- Instance 1: vim -p A B
+- ...
+- Instance 2: :tabe A => Swap file message
+- Go back to instance 1: quit the tab that has file A
+- Go back to instance 2: Try again => Swap file message
+
+I'm a tabs guy (I know I'm "not supposed to use tabs that way") so I don't want
+hidden buffers simply because they cause the above scenario and I have no use
+for them.
+
+#+begin_src vimrc :tangle no
 set hidden
 #+end_src
 
@@ -323,6 +358,7 @@ current candidate list.
 Keeping =full= in there makes the =wildmenu= continue to pop up.
 
 #+begin_src vimrc
+# Complete only common prefix
 set wildmode=longest:full
 #+end_src
 
@@ -453,15 +489,15 @@ off for now.
 *** Whitespace
 
 #+begin_src vimrc
+# For vim-better-whitespace plugin
 g:show_spaces_that_precede_tabs = 1
 #+end_src
 
 ** Status line
 *** Always show status line
 
-2 means always
-
 #+begin_src vimrc
+# Always show statusline
 set laststatus=2
 #+end_src
 
@@ -484,13 +520,13 @@ default colors.
 
 ** Keys
 
-*** Leaving insert mode
+*** jk to leave insert mode
 
 #+begin_src vimrc
 inoremap jk <ESC>
 #+end_src
 
-**** Cursor position after leaving insert mode
+*** Cursor position after leaving insert mode
 
 99.99% of the time, I ended up pressing =l= after pressing =<ESC>= to leave
 insert mode.
@@ -502,6 +538,8 @@ what's very consistent?  The fact that I always press =l= after leaving
 insert mode!
 
 #+begin_src vimrc
+# Move back one space after leaving insert mode (repeatedly entering
+# and leaving insert mode doesn't go backwards).
 var CursorColumnI = 0 # the cursor column position in INSERT
 autocmd InsertEnter * CursorColumnI = col('.')
 autocmd CursorMovedI * CursorColumnI = col('.')
@@ -550,6 +588,7 @@ time, you want it after the pasted text.  For example, =P= to paste before
 the cursor then =D= to delete till end of line.
 
 #+begin_src vimrc
+# Always move forward one char after pasting
 nnoremap p pl
 nnoremap P Pl
 #+end_src
@@ -565,6 +604,7 @@ This has the effect that the cursor stays in the same place on the screen
 which is a good behavior for scrolling.
 
 #+begin_src vimrc
+# Cursor stays in the same position in the screen when we scroll mouse wheel
 nnoremap <Up> <C-y>k
 nnoremap <Down> <C-e>j
 #+end_src
@@ -575,9 +615,9 @@ as I peruse text and it's nice to be able to use the scroll wheel for that.
 *** Make arrows print quotes from The Shadow (1994) with Alec Baldwin
 
 #+begin_src vimrc
+# Print quotes from The Shadow (1994) starring Alec Baldwin
 nnoremap <Left> <ESC>:echoerr "Your mind is weak."<CR>
 nnoremap <Right> <ESC>:echoerr "Your mind is weak."<CR>
-
 inoremap <Up> <C-O>:echoerr "Join me or die"<CR>
 inoremap <Down> <C-O>:echoerr "The clouded mind sees nothing"<CR>
 inoremap <Left> <C-O>:echoerr "Your mind is weak."<CR>
@@ -587,6 +627,7 @@ inoremap <Right> <C-O>:echoerr "The clouded mind sees nothing"<CR>
 *** Shortcuts to navigate quickfix
 
 #+begin_src vimrc
+# Navigate quickfix
 nnoremap <leader>cn :cnext<CR>
 nnoremap <leader>cp :cprev<CR>
 #+end_src
@@ -598,6 +639,7 @@ beginning and end of the line.  Plus the normal mode Vim bindings are less
 convenient to type since I use CapsLock as a CTRL key.
 
 #+begin_src vimrc
+# Emacs bindings to move to start/end of line
 inoremap <C-a> <C-o>^
 inoremap <C-e> <C-o>$
 #+end_src
@@ -605,6 +647,7 @@ inoremap <C-e> <C-o>$
 *** Use =C-g= to cancel like in Emacs
 
 #+begin_src vimrc
+# Cancel everything with C-g like in Emacs
 cnoremap <C-g> <C-c>
 #+end_src
 
@@ -630,6 +673,7 @@ But in Vim, in normal mode, =C-a= increments the number under the cursor
 which is both really easy to miss and can have disastrous consequences.
 
 #+begin_src vimrc
+# Prevent accidental number increases/decreases
 nnoremap <C-a> ^
 nnoremap <C-x> <Nop>
 #+end_src
@@ -640,20 +684,28 @@ number.  So I also disable =C-x=
 *** Tmux style pane functions
 
 #+begin_src vimrc
+# TMUX style split handling
+# Create with /,-
 nnoremap <C-w>/ :vsplit<CR><C-w>l
 nnoremap <C-w>- :split<CR><C-w>j
 inoremap <C-w>/ <C-o>:vsplit<CR><C-o><C-w>l
 inoremap <C-w>- <C-o>:split<CR><C-o><C-w>j
-#+end_src
-
-I never use =C-w= in insert mode to delete backwards one word and I'd rather
-have it do the same thing that it does :vsplitl
-#+begin_src vimrc
+# Mirror the default keys from normal mode to insert mode
 inoremap <C-w>h <C-o><C-w>h
 inoremap <C-w>j <C-o><C-w>j
 inoremap <C-w>k <C-o><C-w>k
 inoremap <C-w>l <C-o><C-w>l
+# Resize.  The directions work when in the top-left and may be reversed in other
+# situations since they increase/decrease the size of the current pane instead
+# of actually moving the divider.
+nnoremap <C-w><C-j> 4<C-w>+
+nnoremap <C-w><C-k> 4<C-w>-
+nnoremap <C-w><C-l> 4<C-w><
+nnoremap <C-w><C-h> 4<C-w>>
 #+end_src
+
+I never use =C-w= in insert mode to delete backwards one word and I'd rather
+have it do the same thing that it does :vsplitl
 
 *** French language keyboard
 
@@ -668,6 +720,7 @@ When I open a file, it's easy to undo everything but when I'm coming back to an
 already opened file, then it's a bit more annoying.
 
 #+begin_src vimrc
+# Activate search with the same physical key as the English keyboard
 nnoremap é /
 nnoremap É ?
 #+end_src
@@ -707,12 +760,15 @@ inoremap C-r C-o:r!
 This used to be only for markdown but I want to use it for everything.
 
 #+begin_src vimrc
+# Open and close folds with tab
 nnoremap <S-Tab> zA
 nnoremap <Tab> za
 #+end_src
 
 ** Break the habit of pressing =x= multiple times
+
 #+begin_src vimrc
+# Habit breaking
 nnoremap <silent> xx :echoerr 'Pressing "x" more than once consecutively is a sign of weakness'<CR>
 #+end_src
 
@@ -785,6 +841,7 @@ This stops now! I'll try these few options and possibly just keep one when I
 find which one I like best.
 
 #+begin_src vimrc
+# Unhighlight search results
 nnoremap <leader>c :noh<CR>
 nnoremap <ESC><ESC> :noh<CR>
 nnoremap <C-l> :noh<CR><C-l>
@@ -798,12 +855,13 @@ according  to [[https://vi.stackexchange.com/a/11534/7936][this stack overflow p
 like Emacs LISP better than Vimscript.
 
 These functions are useful for example when browsing code that is indented
-using tabs 
+using tabs
 
 =TabMode= displays tabs as =nb= spaces with and leading spaces are marked using
 =listchars= disables =expandtab=.
 
-#+begin_src vimrc 
+#+begin_src vimrc
+# Indent with real tabs
 def TabMode(nb: number): void
     setlocal listchars=tab:\ \ ,lead:·,trail:·,precedes:←,extends:→
     &tabstop = nb         # Display width of \t character
@@ -816,7 +874,8 @@ enddef
 =SpaceMode= sets my preferred settings for indentation: tabs are expanded and
 leading tabs are displayed using =listchars=.
 
-#+begin_src vimrc 
+#+begin_src vimrc
+# indent with spaces
 def SpaceMode(nb: number): void
     setlocal listchars=tab:»~,extends:›,precedes:‹,nbsp:·,trail:·
     &tabstop = nb           # Display width of \t character
@@ -831,6 +890,7 @@ the argument 8 for =TabMode= because of the Linux style guide and 4 for
 =SpaceMode= because that matches my default settings.
 
 #+begin_src vimrc
+# Command shortcuts
 command Tabs :call TabMode(8)
 command Spaces :call SpaceMode(4)
 #+end_src
@@ -843,6 +903,7 @@ simply do =:wq= repeatedly to close all the tabs and one of them will be in
 insert mode.
 
 #+begin_src vimrc
+# Typing :w[qa]<CR> in insert mode does the command instead
 inoremap :w<CR> <ESC>:w<CR>
 inoremap :wq<CR> <ESC>:wq<CR>
 inoremap :wqa<CR> <ESC>:wqa<CR>
@@ -865,11 +926,11 @@ insert mode, red box in replace mode, yellow box in other modes.  Note that this
 only works if the terminal emulator responds to these codes.
 
 #+begin_src vimrc
+# Do cursor color stuff (You need let for legacy vimscript: `let &t_SI = ...`)
 &t_SI = "\<Esc>]12;green\x7\<Esc>[6 q"
 &t_SR = "\<ESC>]12;red\x7"
 &t_EI = "\<Esc>]12;yellow\x7\<Esc>[2 q"
 autocmd VimLeave * silent !echo -ne "\033]112\007"
-
 if v:version >= 900
     autocmd VimSuspend * silent !echo -ne "\033]112\007"
     autocmd VimResume * silent !echo -ne "\033]12;blue\007"
@@ -981,6 +1042,8 @@ This function is meant to be used as described in
 [[https://vimdoc.sourceforge.net/htmldoc/map.html#:map-operator][mapping an operator]] section of the vim help.
 
 #+begin_src vimrc
+# Function to send yanked text to system clipboard via `printf "\033]52;c;%s\007" "$(echo $text | base64)"`
+# Ask me or checkout c56f3fb for a legacy vimscript version
 def g:MyOSCYankAndNormalYank(type: string, ...rest: list<number>): void
     if len(rest) > 0  # Invoked from Visual mode, use '< and '> marks.
         silent exe "normal! `<" .. type .. "`>y"
@@ -999,6 +1062,7 @@ The bindings below call this function.  Note that the underscore makes makes
 the operator operate on the current line.
 
 #+begin_src vimrc
+# Map Y key to above function
 if has('gui_running')
     set clipboard=unnamedplus
 else
@@ -1023,6 +1087,7 @@ To make the listchars pop even more, =SpecialKey= group is spaces and tabs
 and the =NonText= group is the newline character and maybe others.
 
 #+begin_src vimrc
+# Highlight set listchars to almost everything and highlight them bright blue
 def g:SuperList(): void
     if !exists("g:super_list_enabled")
         g:super_list_enabled = 0
@@ -1052,6 +1117,7 @@ necessary.  I'm leaving the function because why not still have it avilable.
 Activate mouse mode.
 
 #+begin_src vimrc
+# Mouse can do everything (a means "all")
 set mouse=a
 #+end_src
 
@@ -1110,6 +1176,8 @@ this out for a while, it became clear that it wasn't worth it.
 
 The simple way to solve this is to just have this:
 #+begin_src vimrc
+# Insert shebang or super shebang in any file type except those that
+# remap this to something else
 nnoremap <buffer> <Leader>ssb ggi#!/usr/bin/env -S bash -o errexit -o nounset -o errtrace -o pipefail -O inherit_errexit -O nullglob -O extglob<CR><BS><CR><ESC>
 nnoremap <buffer> <Leader>sb ggi#!/usr/bin/env bash<CR><BS><CR><ESC>
 #+end_src
@@ -1204,7 +1272,7 @@ let fortran_more_precise=1
 
 #+begin_src vimrc :tangle ftplugin/python.vim
 nnoremap <buffer> <Leader>sb ggi#!/usr/bin/env python3<CR><CR><ESC>
-set foldmehod=indent
+set foldmethod=indent
 #+end_src
 
 ** BASH
@@ -1317,8 +1385,9 @@ Built into vim, markdown can have syntax highlighting for the languages we
 request it for which I only found out by coïncidence while browsing Tim Pope's
 repos on github and saw [[https://github.com/tpope/vim-markdown?tab=readme-ov-file#vim-markdown-runtime-files][the readme for his fork of vim-markdown]].
 
-#+begin_src vimrc :tangle ftplugin/markdown.vim
-let g:markdown_fenced_languages = ['python', 'bash=sh', 'fortran', 'c', 'lisp', 'go', 'rust']
+#+begin_src vimrc
+# Highlight markdown code ```<lang> code blocks in that language (needs let in legacy)
+g:markdown_fenced_languages = ['python', 'bash=sh', 'fortran', 'c', 'lisp', 'go', 'rust']
 #+end_src
 
 Nested folds aren't done by regular =markdown.vim=, they are provided by the
@@ -1376,8 +1445,9 @@ nnoremap <buffer> <Leader>ssm ggimodule my_mod<CR>implicit none<CR><CR>integer :
 This section generates the file =filetype.vim=.
 
 #+begin_src vimrc :tangle filetype.vim
-" This file is generated by org-tangle'ing vimconfig.org using the command
-" 'emacs --batch -l org --eval "(setq org-src-preserve-indentation t)" vimconfig.org -f org-babel-tangle'
+vim9script
+# This file is generated by org-tangle'ing vimconfig.org using the command
+# 'emacs --batch -l org --eval "(setq org-src-preserve-indentation t)" vimconfig.org -f org-babel-tangle'
 if exists("did_load_filetypes")
   finish
 endif
@@ -1391,12 +1461,8 @@ wrappers do something different with the files based on the extension.
 However these are not know by standard programs.
 
 #+begin_src vimrc :tangle filetype.vim
+    # Extensions used at CMC for fortran code
     autocmd BufRead,BufNewFile *.ftn,*.ftn90,*.cdk,*.cdk90,*.inc,*.hf set filetype=fortran
-#+end_src
-
-** Fortran namelist files
-
-#+begin_src vimrc :tangle filetype.vim
     autocmd BufRead,BufNewFile *.nml set filetype=fortran
 #+end_src
 
@@ -1405,6 +1471,7 @@ However these are not know by standard programs.
 Any file under =~/.hcron= or files ending with =.hcron=.
 
 #+begin_src vimrc :tangle filetype.vim
+    # CMC Hcron files
     autocmd BufRead,BufNewFile */.hcron/*,*.hcron set filetype=hcron
 #+end_src
 
@@ -1415,12 +1482,14 @@ to be sourced.  The extension is recognized by vim as 'dot graph'.  To
 override this:
 
 #+begin_src vimrc :tangle filetype.vim
+    # CMC Convention for shell scripts that need to be sourced
     autocmd BufRead,BufNewFile *.dot set filetype=sh
 #+end_src
 
 ** CMC profile files
 
 #+begin_src vimrc :tangle filetype.vim
+    # CMC Extensionless shell script files
     autocmd BufRead,BufNewFile */.profile.d/*   set filetype=sh
 #+end_src
 
@@ -1429,21 +1498,36 @@ override this:
 When we ask maestro open a listing, it will decompress the stored listing
 into a file in some subdirectory of =/tmp/= name the file =masetro_something=
 #+begin_src vimrc :tangle filetype.vim
+    # CMC Maestro related files (some *are* shell scripts, some are just best highlighted as shell scripts)
     autocmd BufRead,BufNewFile *.tsk,*.def,*/.suites/*/*.cfg,/tmp/phc001/*/maestro* set filetype=sh
 #+end_src
 
-The only reason I would have gvim open is because xflow opened it so this
-applies only to Maestro.
-
 ** CMC SSM files
+
+SSM packages are =*.tar.gz= files renamed to =*.ssm=.  Vim can browse =tar.gz=
+files so just make it do that for =*.ssm= files.
 
 This works with a modification to =share/vim/vim*/autoload/tar.vim= where we
 duplicate the block for =tar.gz= with =ssm= in the =tar#Extract()=.  This
 modified file is in this repo as =autoload/tar.vim=.
 
 #+begin_src vimrc :tangle filetype.vim
+    # Open *.ssm files the same way as *.tar.gz files (requires modified autoload/tar.vim, see vimconfig.org)
     autocmd BufReadCmd         *.ssm       call tar#Browse(expand("<amatch>"))
 #+end_src
+
+This works with a modified =$RTP/autoload/tar.vim=.  The modification is adding
+a case in a chain of if-elseif-... statements:
+
+#+begin_src diff :tangle no
+ fun! tar#Extract()
+   ...
+   elseif filereadable(tarbase.".tar.gz")
+     <some code>
++  elseif filereadable(tarbase.".ssm")
++    <the same code with `tar.gz` replaced with `ssm`>
+#+end_src
+
 
 ** fc tempfiles in BASH
 
@@ -1456,17 +1540,20 @@ The file is named as if created by the command =mktemp bash-fc.XXXXXX --tmpdir=.
 Note that =C-x C-e= also creates a file named =bash-fc.XXXXXX=.
 
 #+begin_src vimrc :tangle filetype.vim
+    # Tempfile created by =fc=
     autocmd BufRead,BufNewFile *bash-fc* set filetype=sh
 #+end_src
 ** Alternative Git configuration files
 
 #+begin_src vimrc :tangle filetype.vim
+    # Git config files not in the usual places
     autocmd BufRead,BufNewFile *gitconfig* set filetype=gitconfig
 #+end_src
 
 ** Alternative TMUX configuration files
 
 #+begin_src vimrc :tangle filetype.vim
+    # Tmux config files with different names
     autocmd BufRead,BufNewFile *tmux.conf* set filetype=tmux
 #+end_src
 
@@ -1515,7 +1602,6 @@ Note the =(setq org-src-preserve-indentation t)= in the command.  For this to
 apply when tangling this file from Emacs with =C-c C-v C-t=, the line
 =-*- org-src-preserve-indentation: t -*-= sets the same variable to =t= for this
 file only.  It must be the first line of the file otherwise it has no effect.
-
 
 * Syntax files
 
@@ -1671,10 +1757,21 @@ autocmd BufReadPost */maestro_tid* call MaestroListing()
 #+end_src
 
 ** Extra
+#+begin_src vimrc
+set formatoptions+=l  # Don't break lines longer than textwith if it was already longer
+set formatoptions+=j  # Remove comment leader when joining lines
+set formatoptions-=o  # Never add comment character when using 'o/O' to create new lines
+#+end_src
 
+#+begin_src vimrc
+autocmd FileType * syntax sync fromstart
+#+end_src
+- -c: Don't autoinsert the comment leader when auto wrapping comments
+- -r: Don't autoinsert the comment leader when ressing enter
 +autocmd FileType * setlocal formatoptions-=c formatoptions-=r formatoptions-=o
 +autocmd FileType * syntax sync fromstart
 
-
-
-
+#+begin_src vimrc
+set tabpagemax=40
+set autoread
+#+end_src

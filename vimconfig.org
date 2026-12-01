@@ -715,6 +715,8 @@ something nice about this is that it doesn't require the file to be saved.
 We can also do =set hidden= which allows having hidden buffers with unsaved
 changes but I work with tabs anyway.
 
+<TODO> Move discussion about hidden from above into this section
+
 *** Reload vimrc
 
 #+begin_src vimrc
@@ -722,7 +724,11 @@ nnoremap <Leader>sv :source ~/.vim/vimrc<CR>:echoerr "Loaded vimrc"<CR>
 nnoremap <Leader>v :tabe ~/.vim/vimrc<CR>
 #+end_src
 
+<TODO> Move auto reload into this section, <Leader>sv becomes unnecessary
+
 *** Read in insert mode
+
+<TODO> Remove, doesn't work
 
 #+begin_src vimrc
 inoremap C-r C-o:r!
@@ -805,6 +811,8 @@ it in commented.
 runtime macros/justify.vim
 # set formatoptions+=t
 #+end_src
+
+<TODO: Get rid of it, I never use it>
 
 ** Unhighlight searches
 
@@ -892,6 +900,8 @@ also to open it in a tab.
 nnoremap <Leader>gf :tabe <cfile><CR>
 #+end_src
 
+<TODO: Get rid of it: gf already opens in new tap>
+
 ** Color cursor
 
 Make the cursor change color and shape depending on the mode.  Green bar in
@@ -924,6 +934,9 @@ I will leave this in because slowness is inconsistent.  This is why I have
 alias vim=vim --startup-time ~/tmp/vim.log'
 #+end_src
 so that when it is slow, I can go look at the log.
+
+<TODO: That was a powerline thing adding lots of time to process the VimEnter
+autocmds which I misinterpreted as being this guy's fault>
 
 *** Extra info
 
@@ -1133,6 +1146,7 @@ And we bind it to =<Leader>t=
 nnoremap <Leader>t :call g:InsertTemplate()<CR>
 #+end_src
 
+<TODO: Get the HTML template form philippe-carphin.ca>
 
 ** Default filetype
 I would have liked it if doing =vim file_without_extension= would set the
@@ -1323,6 +1337,9 @@ purple as a reminder that I should have one.
 nnoremap <buffer> <Leader>sb ggicmake_minimum_required(VERSION 3.20)<CR><CR>project(X C Fortran)<CR><CR><ESC>
 nnoremap <buffer> <Leader>ch oinclude(CTest)<CR>add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND})<CR><CR><ESC>
 #+end_src
+
+<TODO: Remove first one since <Leader>t inserts about the same thing>
+
 ** Org
 
 *** Surround visual selection with =#+begin_src=, =#+end_src= tags
@@ -1381,6 +1398,8 @@ nnoremap <buffer> <Leader>sb ggi#include <stdlib.h><CR>#include <stdio.h><CR><ES
 nnoremap <buffer> <Leader>ssb ggi#include <stdlib.h><CR>#include <stdio.h><CR><CR>int main(int argc, char **argv){<CR><CR>if(argc < 2){<CR>fprintf(stderr, "%s: ERROR: Not enough arguments: %d\n", argv[0], argc);<CR>return 1;<CR>}<CR>return 0;<CR>}<CR><ESC>gg=G
 nnoremap <buffer> <Leader>f o<ESC>iint TODO(){<CR>fprintf(stderr, "%s(): begin\n", __func__);<CR>return 0;<CR>}<ESC>?TODO<CR>cw
 #+end_src
+
+<TODO: Leader t does most of sb and ssb>
 
 ** HTML
 

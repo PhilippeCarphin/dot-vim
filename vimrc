@@ -77,6 +77,19 @@ set wildmode=longest:full
 
 set foldmethod=syntax
 
+# Automatically reload files that changed on disk if they are unmodified in vim
+set autoread
+
+# Allow more than the default 10 tabs
+set tabpagemax=40
+
+# Always parse whole file when computing syntax highlighting for visible portion
+autocmd FileType * syntax sync fromstart
+
+set formatoptions+=l  # Don't break lines longer than textwith if it was already longer
+set formatoptions+=j  # Remove comment leader when joining lines
+set formatoptions-=o  # Never add comment character when using 'o/O' to create new lines
+
 set t_Co=256 # Apparently this has to be set before setting the color scheme
 
 if $__editor_grayscale == ""
@@ -358,7 +371,3 @@ def MaestroListing(): void
     )
 enddef
 autocmd BufReadPost */maestro_tid* call MaestroListing()
-
-set formatoptions+=l  # Don't break lines longer than textwith if it was already longer
-set formatoptions+=j  # Remove comment leader when joining lines
-set formatoptions-=o  # Never add comment character when using 'o/O' to create new lines

@@ -49,6 +49,8 @@ unlet b:current_syntax
 syn include @sh syntax/sh.vim
 unlet b:current_syntax
 syn include @html syntax/html.vim
+unlet b:current_syntax
+syn include @iwt syntax/iwatchtmux.vim
 let b:current_syntax = s:bcs
 
 " Define highlighted heredocs for Python {{{1
@@ -161,6 +163,43 @@ hi def link shHTMLHereDoc13 shRedir
 hi def link shHTMLHereDoc14 shRedir
 hi def link shHTMLHereDoc15 shRedir
 hi def link shHTMLHereDoc16 shRedir
+
+" Define highlighted heredocs for IwatchTmux {{{1
+" Define the different ways to be in the region {{{2
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc01 start="<<\s*IWT"		end="^IWT$"		contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc02 start="<<-\s*IWT"		end="^\t*IWT$"	contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc03 start="<<\s*\\IWT"		end="^IWT$"		contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc04 start="<<-\s*\\IWT"		end="^\t*IWT$"	contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc05 start="<<\s*'IWT'"		end="^IWT$"		contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc06 start="<<-\s*'IWT'"		end="^\t*IWT$"	contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc07 start="<<\s*\"IWT\""		end="^IWT$"		contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc08 start="<<-\s*\"IWT\""		end="^\t*IWT$"	contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc09 start="<<\s*\\\_$\_s*IWT"		end="^IWT$"		contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc10 start="<<-\s*\\\_$\_s*IWT"		end="^\t*IWT$"	contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc11 start="<<\s*\\\_$\_s*\\IWT"		end="^IWT$"		contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc12 start="<<-\s*\\\_$\_s*\\IWT"		end="^\t*IWT$"	contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc13 start="<<\s*\\\_$\_s*'IWT'"		end="^IWT$"		contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc14 start="<<-\s*\\\_$\_s*'IWT'"		end="^\t*IWT$"	contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc15 start="<<\s*\\\_$\_s*\"IWT\""	end="^IWT$"		contains=@iwt
+syn region shHereDocHL keepend matchgroup=shIwtHereDoc16 start="<<-\s*\\\_$\_s*\"IWT\""	end="^\t*IWT$"	contains=@iwt
+
+" Link all the match groups to shRedir {{{2
+hi def link shIwtHereDoc01 shRedir
+hi def link shIwtHereDoc02 shRedir
+hi def link shIwtHereDoc03 shRedir
+hi def link shIwtHereDoc04 shRedir
+hi def link shIwtHereDoc05 shRedir
+hi def link shIwtHereDoc06 shRedir
+hi def link shIwtHereDoc07 shRedir
+hi def link shIwtHereDoc08 shRedir
+hi def link shIwtHereDoc09 shRedir
+hi def link shIwtHereDoc10 shRedir
+hi def link shIwtHereDoc11 shRedir
+hi def link shIwtHereDoc12 shRedir
+hi def link shIwtHereDoc13 shRedir
+hi def link shIwtHereDoc14 shRedir
+hi def link shIwtHereDoc15 shRedir
+hi def link shIwtHereDoc16 shRedir
 
 " Add shHereDocHL to the same clusters that contain shHereDoc {{{1
 "

@@ -53,22 +53,22 @@ let b:current_syntax = s:bcs
 
 " Define highlighted heredocs for Python {{{1
 " Define the different ways to be in the region {{{2
-syn region shHereDocHL matchgroup=shPyHereDoc01 start="<<\s*PYTHON"		end="^PYTHON$"		contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc02 start="<<-\s*PYTHON"		end="^\t*PYTHON$"	contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc03 start="<<\s*\\PYTHON"		end="^PYTHON$"		contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc04 start="<<-\s*\\PYTHON"		end="^\t*PYTHON$"	contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc05 start="<<\s*'PYTHON'"		end="^PYTHON$"		contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc06 start="<<-\s*'PYTHON'"		end="^\t*PYTHON$"	contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc07 start="<<\s*\"PYTHON\""		end="^PYTHON$"		contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc08 start="<<-\s*\"PYTHON\""		end="^\t*PYTHON$"	contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc09 start="<<\s*\\\_$\_s*PYTHON"		end="^PYTHON$"		contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc10 start="<<-\s*\\\_$\_s*PYTHON"		end="^\t*PYTHON$"	contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc11 start="<<\s*\\\_$\_s*\\PYTHON"		end="^PYTHON$"		contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc12 start="<<-\s*\\\_$\_s*\\PYTHON"		end="^\t*PYTHON$"	contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc13 start="<<\s*\\\_$\_s*'PYTHON'"		end="^PYTHON$"		contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc14 start="<<-\s*\\\_$\_s*'PYTHON'"		end="^\t*PYTHON$"	contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc15 start="<<\s*\\\_$\_s*\"PYTHON\""	end="^PYTHON$"		contains=@python
-syn region shHereDocHL matchgroup=shPyHereDoc16 start="<<-\s*\\\_$\_s*\"PYTHON\""	end="^\t*PYTHON$"	contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc01 start="<<\s*PYTHON"		end="^PYTHON$"		contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc02 start="<<-\s*PYTHON"		end="^\t*PYTHON$"	contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc03 start="<<\s*\\PYTHON"		end="^PYTHON$"		contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc04 start="<<-\s*\\PYTHON"		end="^\t*PYTHON$"	contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc05 start="<<\s*'PYTHON'"		end="^PYTHON$"		contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc06 start="<<-\s*'PYTHON'"		end="^\t*PYTHON$"	contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc07 start="<<\s*\"PYTHON\""		end="^PYTHON$"		contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc08 start="<<-\s*\"PYTHON\""		end="^\t*PYTHON$"	contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc09 start="<<\s*\\\_$\_s*PYTHON"		end="^PYTHON$"		contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc10 start="<<-\s*\\\_$\_s*PYTHON"		end="^\t*PYTHON$"	contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc11 start="<<\s*\\\_$\_s*\\PYTHON"		end="^PYTHON$"		contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc12 start="<<-\s*\\\_$\_s*\\PYTHON"		end="^\t*PYTHON$"	contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc13 start="<<\s*\\\_$\_s*'PYTHON'"		end="^PYTHON$"		contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc14 start="<<-\s*\\\_$\_s*'PYTHON'"		end="^\t*PYTHON$"	contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc15 start="<<\s*\\\_$\_s*\"PYTHON\""	end="^PYTHON$"		contains=@python
+syn region shHereDocHL keepend matchgroup=shPyHereDoc16 start="<<-\s*\\\_$\_s*\"PYTHON\""	end="^\t*PYTHON$"	contains=@python
 
 " Link all the match groups to shRedir {{{2
 hi def link shPyHereDoc01 shRedir
@@ -90,22 +90,22 @@ hi def link shPyHereDoc16 shRedir
 
 " Define highlighted heredocs for Shell {{{1
 " Define the different ways to be in the region {{{2
-syn region shHereDocHL matchgroup=shShHereDoc01 start="<<\s*SHELL"		end="^SHELL$"		contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc02 start="<<-\s*SHELL"		end="^\t*SHELL$"	contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc03 start="<<\s*\\SHELL"		end="^SHELL$"		contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc04 start="<<-\s*\\SHELL"		end="^\t*SHELL$"	contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc05 start="<<\s*'SHELL'"		end="^SHELL$"		contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc06 start="<<-\s*'SHELL'"		end="^\t*SHELL$"	contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc07 start="<<\s*\"SHELL\""		end="^SHELL$"		contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc08 start="<<-\s*\"SHELL\""		end="^\t*SHELL$"	contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc09 start="<<\s*\\\_$\_s*SHELL"		end="^SHELL$"		contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc10 start="<<-\s*\\\_$\_s*SHELL"		end="^\t*SHELL$"	contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc11 start="<<\s*\\\_$\_s*\\SHELL"		end="^SHELL$"		contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc12 start="<<-\s*\\\_$\_s*\\SHELL"		end="^\t*SHELL$"	contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc13 start="<<\s*\\\_$\_s*'SHELL'"		end="^SHELL$"		contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc14 start="<<-\s*\\\_$\_s*'SHELL'"		end="^\t*SHELL$"	contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc15 start="<<\s*\\\_$\_s*\"SHELL\""		end="^SHELL$"		contains=@sh
-syn region shHereDocHL matchgroup=shShHereDoc16 start="<<-\s*\\\_$\_s*\"SHELL\""	end="^\t*SHELL$"	contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc01 start="<<\s*SHELL"		end="^SHELL$"		contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc02 start="<<-\s*SHELL"		end="^\t*SHELL$"	contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc03 start="<<\s*\\SHELL"		end="^SHELL$"		contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc04 start="<<-\s*\\SHELL"		end="^\t*SHELL$"	contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc05 start="<<\s*'SHELL'"		end="^SHELL$"		contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc06 start="<<-\s*'SHELL'"		end="^\t*SHELL$"	contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc07 start="<<\s*\"SHELL\""		end="^SHELL$"		contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc08 start="<<-\s*\"SHELL\""		end="^\t*SHELL$"	contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc09 start="<<\s*\\\_$\_s*SHELL"		end="^SHELL$"		contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc10 start="<<-\s*\\\_$\_s*SHELL"		end="^\t*SHELL$"	contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc11 start="<<\s*\\\_$\_s*\\SHELL"		end="^SHELL$"		contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc12 start="<<-\s*\\\_$\_s*\\SHELL"		end="^\t*SHELL$"	contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc13 start="<<\s*\\\_$\_s*'SHELL'"		end="^SHELL$"		contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc14 start="<<-\s*\\\_$\_s*'SHELL'"		end="^\t*SHELL$"	contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc15 start="<<\s*\\\_$\_s*\"SHELL\""		end="^SHELL$"		contains=@sh
+syn region shHereDocHL keepend matchgroup=shShHereDoc16 start="<<-\s*\\\_$\_s*\"SHELL\""	end="^\t*SHELL$"	contains=@sh
 
 " Link all the match groups to shRedir {{{2
 hi def link shShHereDoc01 shRedir
@@ -127,22 +127,22 @@ hi def link shShHereDoc16 shRedir
 
 " Define highlighted heredocs for HTML {{{1
 " Define the different ways to be in the region {{{2
-syn region shHereDocHL matchgroup=shHTMLHereDoc01 start="<<\s*HTML"		end="^HTML$"		contains=@html,@shDblQuoteList
-syn region shHereDocHL matchgroup=shHTMLHereDoc02 start="<<-\s*HTML"		end="^\t*HTML$"		contains=@html,@shDblQuoteList
-syn region shHereDocHL matchgroup=shHTMLHereDoc03 start="<<\s*\\HTML"		end="^HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc04 start="<<-\s*\\HTML"		end="^\t*HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc05 start="<<\s*'HTML'"		end="^HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc06 start="<<-\s*'HTML'"		end="^\t*HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc07 start="<<\s*\"HTML\""		end="^HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc08 start="<<-\s*\"HTML\""		end="^\t*HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc09 start="<<\s*\\\_$\_s*HTML"		end="^HTML$"		contains=@html,@shDblQuoteList
-syn region shHereDocHL matchgroup=shHTMLHereDoc10 start="<<-\s*\\\_$\_s*HTML"		end="^\t*HTML$"		contains=@html,@shDblQuoteList
-syn region shHereDocHL matchgroup=shHTMLHereDoc11 start="<<\s*\\\_$\_s*\\HTML"		end="^HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc12 start="<<-\s*\\\_$\_s*\\HTML"		end="^\t*HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc13 start="<<\s*\\\_$\_s*'HTML'"		end="^HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc14 start="<<-\s*\\\_$\_s*'HTML'"		end="^\t*HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc15 start="<<\s*\\\_$\_s*\"HTML\""	end="^HTML$"		contains=@html
-syn region shHereDocHL matchgroup=shHTMLHereDoc16 start="<<-\s*\\\_$\_s*\"HTML\""	end="^\t*HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc01 start="<<\s*HTML"		end="^HTML$"		contains=@html,@shDblQuoteList
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc02 start="<<-\s*HTML"		end="^\t*HTML$"		contains=@html,@shDblQuoteList
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc03 start="<<\s*\\HTML"		end="^HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc04 start="<<-\s*\\HTML"		end="^\t*HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc05 start="<<\s*'HTML'"		end="^HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc06 start="<<-\s*'HTML'"		end="^\t*HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc07 start="<<\s*\"HTML\""		end="^HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc08 start="<<-\s*\"HTML\""		end="^\t*HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc09 start="<<\s*\\\_$\_s*HTML"		end="^HTML$"		contains=@html,@shDblQuoteList
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc10 start="<<-\s*\\\_$\_s*HTML"		end="^\t*HTML$"		contains=@html,@shDblQuoteList
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc11 start="<<\s*\\\_$\_s*\\HTML"		end="^HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc12 start="<<-\s*\\\_$\_s*\\HTML"		end="^\t*HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc13 start="<<\s*\\\_$\_s*'HTML'"		end="^HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc14 start="<<-\s*\\\_$\_s*'HTML'"		end="^\t*HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc15 start="<<\s*\\\_$\_s*\"HTML\""	end="^HTML$"		contains=@html
+syn region shHereDocHL keepend matchgroup=shHTMLHereDoc16 start="<<-\s*\\\_$\_s*\"HTML\""	end="^\t*HTML$"		contains=@html
 
 " Link all the match groups to shRedir {{{2
 hi def link shHTMLHereDoc01 shRedir

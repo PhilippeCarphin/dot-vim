@@ -36,14 +36,14 @@ syn keyword sshAuthorizedKeyValueOption tunnel				contained	nextgroup=sshAuthori
 
 syn match sshAuthorizedKeyRestError ".*" contained
 
-syn region sshAuthorizedKeyOptions start="[a-z]" end="\s\+"he=e-1 contains=sshAuthorizedKeyValueOption,sshAuthorizedKeyOptionSeparator,sshAuthorizedKeyBoolOption nextgroup=sshKeyType,sshAuthorizedKeyRestError
-syn match sshAuthorizedKeyOptionSeparator "," contained
+syn region sshAuthorizedKeyOptions start="^[a-z]" end="\s\+"he=e-1 contains=sshAuthorizedKeyValueOption,sshAuthorizedKeyOptionSeparator,sshAuthorizedKeyBoolOption nextgroup=sshKeyType,sshAuthorizedKeyRestError
+syn match sshAuthorizedKeyOptionSeparator "," contained nextgroup=sshAuthorizedKeyValueOption,sshAuthorizedKeyBoolOption
 syn match sshAuthorizedKeyOptionAssignment "=" contained nextgroup=sshAuthorizedKeyOptionValue
 syn match sshAuthorizedKeyOptionValue '"\(\\\"\|[^"]\)*"' contained
 
 runtime! syntax/sshpublickey.vim
 
-let g:testing = 0
+let g:testing = 1
 if g:testing
     hi sshAuthorizedKeyRestError		ctermbg=red		ctermfg=blue
     hi sshAuthorizedKeyOptions			ctermbg=white	ctermfg=black

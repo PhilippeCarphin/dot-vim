@@ -356,7 +356,7 @@ nnoremap <buffer> <Leader>ssb ggi#!/usr/bin/env -S bash -o errexit -o nounset -o
 nnoremap <buffer> <Leader>sb ggi#!/usr/bin/env bash<CR><BS><CR><ESC>
 
 # Highlight markdown code ```<lang> code blocks in that language (needs let in legacy)
-g:markdown_fenced_languages = ['python', 'bash=sh', 'fortran', 'c', 'lisp', 'go', 'rust', 'vim']
+g:markdown_fenced_languages = ['python', 'bash=sh', 'fortran', 'c', 'lisp', 'go', 'rust']
 
 # Activate AnsiEsc for certain files
 autocmd BufRead *.o,*.out,*.log :AnsiEsc

@@ -1453,7 +1453,7 @@ repos on github and saw [[https://github.com/tpope/vim-markdown?tab=readme-ov-fi
 
 #+begin_src vimrc
 # Highlight markdown code ```<lang> code blocks in that language (needs let in legacy)
-g:markdown_fenced_languages = ['python', 'bash=sh', 'fortran', 'c', 'lisp', 'go', 'rust', 'vim']
+g:markdown_fenced_languages = ['python', 'bash=sh', 'fortran', 'c', 'lisp', 'go', 'rust']
 #+end_src
 
 Nested folds aren't done by regular =markdown.vim=, they are provided by the
@@ -1466,6 +1466,18 @@ to get folding like an org-mode file.
 #+begin_src vimrc :tangle ftplugin/markdown.vim
 setlocal textwidth=80
 #+end_src
+
+Note that for now, highlighting =vimscript= in markdown causes =markdown.vim= to
+load =vim.vim= and this causes the message
+#+begin_example
+Error detected while processing BufRead Autocommands for "*.md"..FileType Autocommands for "*"
+..Syntax Autocommands for "*"..function <SNR>7_SynSet[25]..script $VIMRUNTIME/syntax/markdown.vim[36]
+..$VIMRUNTIME/syntax/vim.vim:
+line 2986:
+E403: syntax sync: Line continuations pattern specified twice
+#+end_example
+Line 2986 is in =vim.vim= and is =syn sync linecont "^\s\+\\"=.  There must
+already be a line in =markdown.vim= that sets this before it includes =vim.vim=.
 
 ** C
 

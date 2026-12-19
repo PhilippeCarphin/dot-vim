@@ -1038,12 +1038,78 @@ Terminal emulators that respond to these codes:
 
 ** OSC52 copying
 
-The plugin [[https://github.com/ojroques/vim-oscyank][vim-oscyank]] adds some
-functions that send text to the system clipboard assuming that the terminal
-emulator supports it.
+#+begin_src vimrc
+if ! has('gui_running')
+#+end_src
 
-This works over SSH because the control sequence requesting to put a string
-in the system clipboard is read by the local terminal emulator.
+The builtin plugin =osc52= is inactive by default and only available in
+version 9.1 with patch 9.1.1984.
+
+#+begin_src vimrc
+    if has('patch-9.1.1984')
+        # Load builtin package to send data to the clipboard using OSC52
+        # which works over SSH without requiring X-forwarding.
+        packadd osc52                # Load the plugin
+        g:osc52_force_avail = true   # Bypass detection because of TMUX
+        g:osc52_disable_paste = true # The `:help osc52` says to do this
+        set clipmethod=osc52         # Set it as the only clipmethod
+        set clipboard=unnamedplus    # Not sure why I need this but I do
+    else
+#+end_src
+
+Notes from =:help osc52= (this help is only available after the package has been loaded):
+- The plugin attempts to check if our terminal emulator supports OSC52 using the
+  "Primary Device Attributes (DA1) query" but in TMUX interferes with this so
+  we need to tell the plugin ourselves that we know it's available.
+  The TMUX setting =set -g allow-passthrough on= allows things wrapped in a DCS
+  to pass through but then getting the response is still weird.
+- I need to set =osc52= as the *only* clipmethod because I work on MacOS.  The
+  help says that on MacOS there is no fallback behavior where Vim will try each
+  clipmethod until it finds one that works.
+- I don't know why I have to do =set clipboard=unnamedplus= but I do and the
+  help doesn't say anything about that.
+
+On earlier versions of Vim, the plugin [[https://github.com/ojroques/vim-oscyank][vim-oscyank]] adds a function that
+we can use to have keys of our choice do OSC52 stuff:
+
+#+begin_src vimrc
+        packadd vim-oscyank
+        # Function to send yanked text to system clipboard via `printf "\033]52;c;%s\007" "$(echo $text | base64)"`
+        # Ask me or checkout c56f3fb for a legacy vimscript version
+        def g:MyOSCYankAndNormalYank(type: string, ...rest: list<number>): void
+            if len(rest) > 0  # Invoked from Visual mode, use '< and '> marks.
+                silent exe "normal! `<" .. type .. "`>y"
+            elseif type == 'line'
+                silent exe "normal! '[V']y"
+            elseif type == 'block'
+                silent exe "normal! `[\<C-V>`]y"
+            else
+                silent exe "normal! `[v`]y"
+            endif
+            legacy call OSCYank(getreg("0"))
+        enddef
+        # Map Y key to above function
+        nmap <silent> y :set opfunc=g:MyOSCYankAndNormalYank<CR>g@
+        nmap <silent> yy y_
+        vmap <silent> y :<C-U>call g:MyOSCYankAndNormalYank(visualmode(), 1)<CR>
+    endif
+#+end_src
+
+I like using builtin stuff as much as possible but one thing that I like better
+about =vim-oscyank= is that I can do OSC52 only for yanking and not for
+deleting.
+
+I never find myself wanting to paste deleted text in another application so I
+prefer that deleting text doesn't change what is in my system clipboard.
+
+The bindings below call this function.  Note that the underscore makes makes
+the operator operate on the current line.
+
+#+begin_src vimrc
+endif # has('gui_running')
+#+end_src
+
+*** TMUX interaction
 
 Since TMUX is between the running program and the terminal emulator, it has
 power over this.  The [[https://github.com/tmux/tmux/wiki/Clipboard][set-clipboard]] option decides
@@ -1066,36 +1132,7 @@ behavior.
 This function is meant to be used as described in
 [[https://vimdoc.sourceforge.net/htmldoc/map.html#:map-operator][mapping an operator]] section of the vim help.
 
-#+begin_src vimrc
-# Function to send yanked text to system clipboard via `printf "\033]52;c;%s\007" "$(echo $text | base64)"`
-# Ask me or checkout c56f3fb for a legacy vimscript version
-def g:MyOSCYankAndNormalYank(type: string, ...rest: list<number>): void
-    if len(rest) > 0  # Invoked from Visual mode, use '< and '> marks.
-        silent exe "normal! `<" .. type .. "`>y"
-    elseif type == 'line'
-        silent exe "normal! '[V']y"
-    elseif type == 'block'
-        silent exe "normal! `[\<C-V>`]y"
-    else
-        silent exe "normal! `[v`]y"
-    endif
-    legacy call OSCYank(getreg("0"))
-enddef
-#+end_src
-
-The bindings below call this function.  Note that the underscore makes makes
-the operator operate on the current line.
-
-#+begin_src vimrc
-# Map Y key to above function
-if has('gui_running')
-    set clipboard=unnamedplus
-else
-    nmap <silent> y :set opfunc=g:MyOSCYankAndNormalYank<CR>g@
-    nmap <silent> yy y_
-    vmap <silent> y :<C-U>call g:MyOSCYankAndNormalYank(visualmode(), 1)<CR>
-endif
-#+end_src
+*** References
 
 - [[https://stackoverflow.com/a/38720453/5795941][vimscript: How do I save and restore a register]]
 - [[https://vi.stackexchange.com/a/19746/7936][Why is the underscore command useful]]

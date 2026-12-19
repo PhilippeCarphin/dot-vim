@@ -270,29 +270,40 @@ endif
 
 autocmd VimEnter * silent !echo -e "\033[2 q\033]12;blue\007"
 
-# Function to send yanked text to system clipboard via `printf "\033]52;c;%s\007" "$(echo $text | base64)"`
-# Ask me or checkout c56f3fb for a legacy vimscript version
-def g:MyOSCYankAndNormalYank(type: string, ...rest: list<number>): void
-    if len(rest) > 0  # Invoked from Visual mode, use '< and '> marks.
-        silent exe "normal! `<" .. type .. "`>y"
-    elseif type == 'line'
-        silent exe "normal! '[V']y"
-    elseif type == 'block'
-        silent exe "normal! `[\<C-V>`]y"
-    else
-        silent exe "normal! `[v`]y"
-    endif
-    legacy call OSCYank(getreg("0"))
-enddef
+if ! has('gui_running')
 
-# Map Y key to above function
-if has('gui_running')
-    set clipboard=unnamedplus
-else
-    nmap <silent> y :set opfunc=g:MyOSCYankAndNormalYank<CR>g@
-    nmap <silent> yy y_
-    vmap <silent> y :<C-U>call g:MyOSCYankAndNormalYank(visualmode(), 1)<CR>
-endif
+    if has('patch-9.1.1984')
+        # Load builtin package to send data to the clipboard using OSC52
+        # which works over SSH without requiring X-forwarding.
+        packadd osc52                # Load the plugin
+        g:osc52_force_avail = true   # Bypass detection because of TMUX
+        g:osc52_disable_paste = true # The `:help osc52` says to do this
+        set clipmethod=osc52         # Set it as the only clipmethod
+        set clipboard=unnamedplus    # Not sure why I need this but I do
+    else
+
+        packadd vim-oscyank
+        # Function to send yanked text to system clipboard via `printf "\033]52;c;%s\007" "$(echo $text | base64)"`
+        # Ask me or checkout c56f3fb for a legacy vimscript version
+        def g:MyOSCYankAndNormalYank(type: string, ...rest: list<number>): void
+            if len(rest) > 0  # Invoked from Visual mode, use '< and '> marks.
+                silent exe "normal! `<" .. type .. "`>y"
+            elseif type == 'line'
+                silent exe "normal! '[V']y"
+            elseif type == 'block'
+                silent exe "normal! `[\<C-V>`]y"
+            else
+                silent exe "normal! `[v`]y"
+            endif
+            legacy call OSCYank(getreg("0"))
+        enddef
+        # Map Y key to above function
+        nmap <silent> y :set opfunc=g:MyOSCYankAndNormalYank<CR>g@
+        nmap <silent> yy y_
+        vmap <silent> y :<C-U>call g:MyOSCYankAndNormalYank(visualmode(), 1)<CR>
+    endif
+
+endif # has('gui_running')
 
 # Highlight set listchars to almost everything and highlight them bright blue
 def g:SuperList(): void

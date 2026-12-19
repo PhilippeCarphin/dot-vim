@@ -41,7 +41,7 @@
 	path = pack/vendor/start/vim-applescript
 	url = git@github.com:mityu/vim-applescript
 [submodule "pack/vendor/start/vim-oscyank"]
-	path = pack/vendor/start/vim-oscyank
+	path = pack/vendor/opt/vim-oscyank
 	url = https://github.com/ojroques/vim-oscyank
 [submodule "pack/vendor/start/blamer.nvim"]
 	path = pack/vendor/start/blamer.nvim
